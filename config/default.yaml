@@ -1,0 +1,37 @@
+# External Data Handling Configuration
+# =====================================
+
+# Loading options
+loading:
+  # Whether to automatically load external data when loading the model
+  load_external_data: true
+  # Base directory for external data files (null = same directory as model)
+  external_data_base_dir: null
+
+# Conversion options
+conversion:
+  # Store all tensors in a single external file (true) or one file per tensor (false)
+  all_tensors_to_one_file: true
+  # Name of the external data file (relative to model path)
+  # Set to null to auto-generate a UUID-based filename
+  location: "model_weights.data"
+  # Minimum tensor size in bytes to externalize (0 = externalize all tensors)
+  size_threshold: 1024
+  # Whether to convert attribute tensors (e.g., in Constant nodes) to external data
+  convert_attribute: false
+
+# Saving options
+saving:
+  # Output directory for the model and external data files
+  output_dir: "output"
+  # Output model filename
+  output_filename: "model_external.onnx"
+
+# Verification options
+verification:
+  # Run full model check including shape inference
+  full_check: false
+  # Run path-based shape inference (required for >2GB models)
+  run_shape_inference: false
+  # Output path for shape-inferred model (null = overwrite input)
+  shape_inference_output: null
